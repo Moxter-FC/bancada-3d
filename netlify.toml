@@ -1,0 +1,7 @@
+# Alternativa ao GitHub Pages: Netlify (plano grátis). Conecte o repositório no site da Netlify e ele lê este arquivo.
+[build]
+  command = "npm test && npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "22"
