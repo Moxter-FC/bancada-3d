@@ -4,7 +4,7 @@
 
 ![Semáforo montado na bancada 3D, com o LED verde aceso](docs/img/semaforo.jpg)
 
-🔗 **Use online:** _(link do GitHub Pages aqui, depois de publicar)_
+🔗 **Use online: [moxter-fc.github.io/bancada-3d](https://moxter-fc.github.io/bancada-3d/)**
 
 Feito por **Fabio Cardoso**, para quem está começando: tudo em português, sem cadastro, sem instalar nada, e funciona no celular.
 
