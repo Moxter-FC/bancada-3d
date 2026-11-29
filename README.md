@@ -34,7 +34,7 @@ Feito por **Fabio Cardoso**, para quem está começando: tudo em português, sem
 | **Montagens** | O layout de cada projeto (onde cada peça encaixa, cada fio, os pinos) é gerado a partir de uma descrição lógica do projeto, para cada placa. |
 | **Correção elétrica** | As ligações viram uma lista de nós elétricos (*netlist*), montada com union-find: furos da protoboard, trilhos, pinos ligados por dentro das peças. Essa lista alimenta a verificação ao vivo, o desafio e os testes. |
 | **Códigos** | Os 145 sketches compilam sem erro no compilador oficial (`arduino-cli`), para AVR e ESP32 (`npm run compile-sketches`). |
-| **Testes** | 480 testes com o test runner nativo do Node, sem dependências. Toda montagem do catálogo é conferida contra o esquema esperado e precisa passar no verificador sem nenhum alarme falso. |
+| **Testes** | 627 testes com o test runner nativo do Node, sem dependências. Toda montagem do catálogo é conferida contra o esquema esperado, precisa passar no verificador sem nenhum alarme falso e não pode ter peça encostando em fio ou em outra peça (medido com as dimensões reais: aba do LED de 5,8 mm, buzzer de 12 mm, conector Dupont de 2,5 mm). |
 | **Privacidade** | Nada sai do navegador: o progresso fica salvo localmente. |
 
 ## Rodar no seu computador

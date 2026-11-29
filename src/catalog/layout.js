@@ -102,9 +102,10 @@ export function buildLayout(project, boardId) {
     switch (bl.type) {
       case 'led': {
         const led = uid('led'), r = uid('r');
-        L.parts.push({ id: led, type: 'led', opts: { color: bl.color || 'red' }, holes: { A: `b${c}`, K: `b${c + 1}` }, sig: bl.sig, label: `LED ${LED_PT[bl.color || 'red']}` });
+        L.parts.push({ id: led, type: 'led', opts: { color: bl.color || 'red' }, holes: { A: `c${c}`, K: `c${c + 1}` }, sig: bl.sig, label: `LED ${LED_PT[bl.color || 'red']}` });
         L.parts.push({ id: r, type: 'resistor', opts: { ohms: 220, span: 5 }, holes: { 1: `d${c}`, 2: `g${c}` } });
         wire(pinOf(bl.sig), `bb.j${c}`, sigCol(bl.sig));
+        // LED in row c, GND jumper in row a: one free row between them, so the plug clears the 5.8 mm flange
         wire(`bb.a${c + 1}`, rail(RAIL.GND_T, c + 1), 'black', 'power');
         expect(pinOf(bl.sig), `${r}.2`); expect(`${r}.1`, `${led}.A`); expect(`${led}.K`, NET.GND);
         col += 3;
@@ -112,7 +113,7 @@ export function buildLayout(project, boardId) {
       }
       case 'rgb': {
         const led = uid('rgb');
-        L.parts.push({ id: led, type: 'rgb_led', holes: { R: `b${c}`, K: `b${c + 1}`, G: `b${c + 2}`, B: `b${c + 3}` }, sig: bl.sig, label: 'LED RGB' });
+        L.parts.push({ id: led, type: 'rgb_led', holes: { R: `c${c}`, K: `c${c + 1}`, G: `c${c + 2}`, B: `c${c + 3}` }, sig: bl.sig, label: 'LED RGB' });
         for (const [ch, cc] of [['R', c], ['G', c + 2], ['B', c + 3]]) {
           const r = uid('r');
           L.parts.push({ id: r, type: 'resistor', opts: { ohms: 220, span: 5 }, holes: { 1: `d${cc}`, 2: `g${cc}` } });
@@ -137,7 +138,8 @@ export function buildLayout(project, boardId) {
       case 'pot': {
         const pt = uid('pot');
         // rotated 180° so the knob sits over the channel; terminal 1 (VCC) at c+4, terminal 2 (GND) at c
-        L.parts.push({ id: pt, type: 'pot', holes: { 1: `b${c + 4}`, W: `b${c + 2}`, 2: `b${c}` }, sig: bl.sig, label: 'Potenciômetro' });
+        // legs in row c: the body sticks out ~3 mm towards the channel, so jumpers in row a stay clear of it
+        L.parts.push({ id: pt, type: 'pot', holes: { 1: `c${c + 4}`, W: `c${c + 2}`, 2: `c${c}` }, sig: bl.sig, label: 'Potenciômetro' });
         wire(`bb.a${c + 4}`, rail(RAIL.VL, c + 4), 'red', 'power');
         wire(`bb.a${c}`, rail(RAIL.GND_T, c), 'black', 'power');
         wire(pinOf(bl.sig), `bb.a${c + 2}`, sigCol(bl.sig));
@@ -148,9 +150,10 @@ export function buildLayout(project, boardId) {
       case 'ldr': {
         const ld = uid('ldr'), r = uid('r');
         L.parts.push({ id: ld, type: 'ldr', holes: { 1: `b${c}`, 2: `b${c + 2}` }, sig: bl.sig, label: 'LDR' });
-        L.parts.push({ id: r, type: 'resistor', opts: { ohms: 10000, span: 5 }, holes: { 1: `d${c + 2}`, 2: `g${c + 2}` } });
-        wire(`bb.a${c}`, rail(RAIL.VL, c), 'red', 'power');
-        wire(pinOf(bl.sig), `bb.a${c + 2}`, sigCol(bl.sig));
+        L.parts.push({ id: r, type: 'resistor', opts: { ohms: 10000, span: 3 }, holes: { 1: `e${c + 2}`, 2: `f${c + 2}` } });
+        // jumpers in row d: row a would touch the LDR head
+        wire(`bb.d${c}`, rail(RAIL.VL, c), 'red', 'power');
+        wire(pinOf(bl.sig), `bb.d${c + 2}`, sigCol(bl.sig));
         wire(`bb.j${c + 2}`, rail(RAIL.GND_B, c + 2), 'black', 'power');
         expect(`${ld}.1`, NET.VL); expect(`${ld}.2`, pinOf(bl.sig)); expect(`${r}.1`, pinOf(bl.sig)); expect(`${r}.2`, NET.GND);
         col += 4;
@@ -158,7 +161,8 @@ export function buildLayout(project, boardId) {
       }
       case 'buzzer': {
         const bz = uid('bz');
-        L.parts.push({ id: bz, type: 'buzzer', holes: { '+': `h${c}`, '-': `h${c + 3}` }, sig: bl.sig, label: 'Buzzer' });
+        // legs in row f: the 12 mm body covers about two rows around them, so the jumpers in row j stay clear
+        L.parts.push({ id: bz, type: 'buzzer', holes: { '+': `f${c}`, '-': `f${c + 3}` }, sig: bl.sig, label: 'Buzzer' });
         wire(pinOf(bl.sig), `bb.j${c}`, sigCol(bl.sig));
         wire(`bb.j${c + 3}`, rail(RAIL.GND_B, c + 3), 'black', 'power');
         expect(pinOf(bl.sig), `${bz}.+`); expect(`${bz}.-`, NET.GND);
